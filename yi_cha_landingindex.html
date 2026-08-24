@@ -1,0 +1,268 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YI CHA — Чайна лавка</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3eb;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка */
+        header {
+            padding: 30px 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0d6c8;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #355749;
+            letter-spacing: 2px;
+        }
+        .logo span { color: #b8946e; }
+        nav a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        nav a:hover { color: #355749; }
+
+        /* Головний екран (Hero) */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 0;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .hero-text { flex: 1; min-width: 280px; }
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.2;
+        }
+        .hero-text h1 span { color: #355749; }
+        .hero-text p {
+            font-size: 18px;
+            color: #666;
+            margin: 20px 0 30px;
+            max-width: 400px;
+            font-weight: 300;
+        }
+        .btn {
+            display: inline-block;
+            background: #355749;
+            color: #fff;
+            padding: 14px 40px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            border: 2px solid #355749;
+        }
+        .btn:hover {
+            background: transparent;
+            color: #355749;
+        }
+        .hero-image {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+        }
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+        }
+
+        /* Про нас */
+        .about {
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid #e0d6c8;
+        }
+        .about h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: #1a1a1a;
+        }
+        .about p {
+            max-width: 600px;
+            margin: 20px auto 0;
+            color: #666;
+            font-weight: 300;
+            font-size: 17px;
+        }
+
+        /* Чайна карта */
+        .tea-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding: 40px 0 60px;
+        }
+        .tea-card {
+            background: #fff;
+            padding: 30px 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+        .tea-card:hover { transform: translateY(-4px); }
+        .tea-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #355749;
+            margin-bottom: 6px;
+        }
+        .tea-card p {
+            font-size: 14px;
+            color: #888;
+            font-weight: 300;
+        }
+
+        /* Контакти */
+        .contact-section {
+            padding: 50px 0;
+            text-align: center;
+            background: #e8e0d8;
+            border-radius: 20px;
+            margin: 40px 0 60px;
+        }
+        .contact-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: #1a1a1a;
+        }
+        .contact-section p {
+            color: #555;
+            margin: 10px 0 20px;
+            font-weight: 300;
+        }
+        .contact-section a {
+            color: #355749;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #b8946e;
+        }
+        .contact-section a:hover { border-bottom-color: #355749; }
+
+        /* Підвал */
+        footer {
+            text-align: center;
+            padding: 30px 0 20px;
+            color: #aaa;
+            font-size: 13px;
+            border-top: 1px solid #e0d6c8;
+        }
+        footer span { color: #b8946e; }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; }
+            .hero-text p { margin: 20px auto; }
+            header { flex-direction: column; gap: 15px; }
+            nav a { margin: 0 12px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Шапка -->
+    <header>
+        <div class="logo">YI <span>CHA</span></div>
+        <nav>
+            <a href="#">Головна</a>
+            <a href="#about">Про нас</a>
+            <a href="#tea">Чай</a>
+            <a href="#contact">Контакти</a>
+        </nav>
+    </header>
+
+    <!-- Герой (головний екран) -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Знайди свій <span>спокій</span> у кожній чашці</h1>
+            <p>Справжній китайський чай для тих, хто шукає гармонію та смак.</p>
+            <a href="#tea" class="btn">Обрати чай</a>
+        </div>
+        <div class="hero-image">
+           <img src="sergey-n-elHvGoAJ1yk-unsplash.jpg" alt="Чай YI CHA" style="width: 100%; max-width: 500px; border-radius: 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.08);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Про нас -->
+    <section id="about" class="about">
+        <h2>Про YI CHA</h2>
+        <p>Ми привозимо найкращі сорти китайського чаю — від ніжного жасмину до глибокого пуеру. Кожна чашка — це ритуал, що дарує спокій та насолоду.</p>
+    </section>
+
+    <!-- Чайна карта -->
+    <section id="tea">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 32px; text-align: center; color: #1a1a1a;">Наші чаї</h2>
+        <div class="tea-grid">
+            <div class="tea-card">
+                <h3>Жасмин</h3>
+                <p>Ніжний, квітковий, заспокійливий</p>
+            </div>
+            <div class="tea-card">
+                <h3>Пуер</h3>
+                <p>Глибокий, земляний, тонізуючий</p>
+            </div>
+            <div class="tea-card">
+                <h3>Зелений</h3>
+                <p>Свіжий, трав'яний, бадьорить</p>
+            </div>
+            <div class="tea-card">
+                <h3>Улун</h3>
+                <p>Складний, вершковий, довгий післясмак</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакти -->
+    <section id="contact" class="contact-section">
+        <h2>Завітай до нас</h2>
+        <p>📍 Харків, Tea Street 15<br>
+        📞 +380 XX XXX XXXX<br>
+        ✉️ <a href="mailto:info@yicha.ua">info@yicha.ua</a><br>
+        📸 <a href="#">@yicha.tea</a></p>
+    </section>
+
+    <!-- Підвал -->
+    <footer>
+        © 2026 YI CHA — Чайна лавка<br>
+        <span>Знайди свій спокій</span>
+    </footer>
+
+</div>
+
+</body>
+</html>

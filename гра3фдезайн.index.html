@@ -1,0 +1,433 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Марія — Графічний дизайнер</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body {
+            background-color: #f5f0eb;
+            font-family: 'Inter', sans-serif;
+            color: #1e1e1e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            padding: 60px 50px 50px 50px;
+        }
+        .location {
+            text-align: right;
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        .resume-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+        .main-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .left-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+        .name {
+            font-size: 32px;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            color: #1a1a1a;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+        .sub-name {
+            font-size: 14px;
+            color: #888;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        .contact-block {
+            width: 100%;
+            text-align: left;
+            margin-top: 10px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .contact-block h3 {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .contact-item {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 6px;
+            font-weight: 300;
+        }
+        .contact-item a {
+            color: #333;
+            text-decoration: none;
+            border-bottom: 1px dotted #ddd;
+        }
+        .contact-item a:hover {
+            border-bottom-color: #999;
+        }
+        .skills-block {
+            width: 100%;
+            text-align: left;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .skills-block h3 {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .skill-tag {
+            display: inline-block;
+            background: #f5f0eb;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 400;
+            color: #333;
+            margin: 0 4px 8px 0;
+        }
+        .skill-tag.highlight {
+            background: #355749;
+            color: #ffffff;
+        }
+        .personal-block {
+            width: 100%;
+            text-align: left;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .personal-block h3 {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .personal-item {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 4px;
+            font-weight: 300;
+        }
+        .personal-item::before {
+            content: "▸ ";
+            color: #ccc;
+        }
+        .right-col {
+            padding-top: 0;
+        }
+        .big-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #355749;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+        .big-title span {
+            display: block;
+            font-size: 28px;
+            font-weight: 400;
+            color: #999;
+            margin-top: 4px;
+        }
+        .about-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #444;
+            margin: 20px 0 25px 0;
+            font-weight: 300;
+            max-width: 90%;
+        }
+        .section-title {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #aaa;
+            font-weight: 600;
+            margin: 30px 0 15px 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+        .project-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f0eb;
+        }
+        .project-item:last-child {
+            border-bottom: none;
+        }
+        .project-name {
+            font-weight: 600;
+            font-size: 16px;
+            color: #1a1a1a;
+        }
+        .project-desc {
+            font-size: 14px;
+            font-weight: 300;
+            color: #666;
+            margin-top: 2px;
+        }
+        .project-year {
+            font-size: 13px;
+            font-weight: 300;
+            color: #bbb;
+            margin-top: 4px;
+        }
+        .project-img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 12px;
+            margin-top: 10px;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .project-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #355749;
+            text-decoration: underline;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .project-link:hover {
+            color: #b8946e;
+        }
+        .badge {
+            display: inline-block;
+            background: #e8e0d8;
+            padding: 2px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #666;
+            letter-spacing: 0.5px;
+            margin-left: 8px;
+        }
+        .btn-primary {
+            display: inline-block;
+            background: #355749;
+            color: #ffffff;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: 0.3s ease;
+            margin-top: 15px;
+            border: 2px solid #355749;
+        }
+        .btn-primary:hover {
+            background: #ffffff;
+            color: #355749;
+        }
+        .footer-note {
+            margin-top: 35px;
+            text-align: center;
+            font-size: 12px;
+            color: #ccc;
+            letter-spacing: 1px;
+            border-top: 1px solid #f5f0eb;
+            padding-top: 20px;
+        }
+        .edu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 6px 0;
+        }
+        .edu-name {
+            font-weight: 500;
+            font-size: 15px;
+            color: #1a1a1a;
+        }
+        .edu-desc {
+            font-size: 14px;
+            font-weight: 300;
+            color: #777;
+        }
+        .edu-year {
+            font-size: 13px;
+            font-weight: 300;
+            color: #bbb;
+            white-space: nowrap;
+            margin-left: 15px;
+        }
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .container {
+                padding: 30px 20px;
+            }
+            .photo {
+                width: 140px;
+                height: 140px;
+            }
+            .big-title {
+                font-size: 32px;
+            }
+            .big-title span {
+                font-size: 20px;
+            }
+            .about-text {
+                max-width: 100%;
+            }
+            .edu-item {
+                flex-wrap: wrap;
+            }
+            .edu-year {
+                margin-left: 0;
+                font-size: 12px;
+            }
+            .location {
+                text-align: center;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="location">ХАРКІВ, УКРАЇНА</div>
+    <div class="resume-title">РЕЗЮМЕ</div>
+    <div class="main-grid">
+        <div class="left-col">
+          <img src="Ryland Grace.jpg" alt="Фото Марії" class="photo">
+            <div class="name">МАРІЯ</div>
+            <div class="sub-name">Графічний дизайнер</div>
+            <div class="contact-block">
+                <h3>КОНТАКТИ</h3>
+                <div class="contact-item">📧 <a href="mailto:1eencatt@gmail.com">1eencatt@gmail.com</a></div>
+                <div class="contact-item">💬 <a href="https://t.me/niskoslve">@niskoslve</a></div>
+                <div class="contact-item">📍 Харків, Україна</div>
+            </div>
+            <div class="skills-block">
+                <h3>ТЕХНІЧНІ НАВИЧКИ</h3>
+                <span class="skill-tag highlight">Figma</span>
+                <span class="skill-tag">Illustrator</span>
+                <span class="skill-tag">Photoshop</span>
+                <span class="skill-tag">Logo Design</span>
+                <span class="skill-tag">Brand Identity</span>
+                <span class="skill-tag">HTML / CSS</span>
+                <span class="skill-tag">Canva</span>
+            </div>
+            <div class="personal-block">
+                <h3>ОСОБИСТІ ЯКОСТІ</h3>
+                <div class="personal-item">Уважність до деталей</div>
+                <div class="personal-item">Відповідальність</div>
+                <div class="personal-item">Креативний підхід</div>
+                <div class="personal-item">Самоорганізація</div>
+                <div class="personal-item">Швидка адаптація</div>
+            </div>
+            <a href="#projects" class="btn-primary">Переглянути портфоліо ↓</a>
+        </div>
+        <div class="right-col">
+            <div class="big-title">ГРАФІЧНИЙ<span>ДИЗАЙНЕР</span></div>
+            <div class="about-text">
+                Мене звати <strong>Марія</strong>. Мені 22 роки, я практикуюча графічна дизайнерка-початківиця з Харкова.<br><br>
+                Я активно займаюся дизайном, вивчаю нові інструменти та постійно практикуюся. 
+                Створюю візуальні рішення для брендингу та соціальних мереж. 
+                Шукаю можливість застосувати свої навички на практиці та стати частиною команди, 
+                де зможу рости як професіонал.
+            </div>
+
+            <div id="projects" class="section-title">ПРОЄКТИ</div>
+
+            <!-- ===== ПРОЄКТ 1: AVO Café ===== -->
+            <div class="project-item">
+                <div class="project-name">AVO Café — айдентика <span class="badge">навчальний</span></div>
+                <div class="project-desc">Розробка фірмового стилю для веган-кафе: логотип, палітра, візитка, мокапи.</div>
+                <img src="avo_presentation.jpg" alt="AVO Café презентація" class="project-img">
+                <div class="project-year">2026</div>
+            </div>
+
+            <!-- ===== ПРОЄКТ 2: YI CHA — візитка ===== -->
+            <div class="project-item">
+                <div class="project-name">YI CHA — візитка для чайної <span class="badge">навчальний</span></div>
+                <div class="project-desc">Розробка фірмової візитної картки для чайної лавки у китайському стилі.</div>
+                 <img src="yi_cha_mockup.jpg" alt="Мокап YI CHA" class="project-img">
+                <div class="project-year">2026</div>
+            </div>
+
+            <!-- ===== ПРОЄКТ 3: YI CHA — лендінг ===== -->
+            <div class="project-item">
+                <div class="project-name">YI CHA — лендінг <span class="badge">навчальний</span></div>
+                <div class="project-desc">Односторінковий сайт для чайної лавки YI CHA. Адаптивний, чистий, у китайському стилі.</div>
+                <img src="Screenshot_2.png" alt="Лендінг YI CHA" class="project-img">
+                <a href="yi_cha_landingindex.html" target="_blank" class="project-link">Переглянути лендінг →</a>
+                <div class="project-year">2026</div>
+            </div>
+
+            <div class="section-title">ОСВІТА ТА КУРСИ</div>
+            <div class="edu-item">
+                <span class="edu-name">UI/UX-марафон від Mate Academy</span>
+                <span class="edu-desc">Основи UI/UX дизайну</span>
+                <span class="edu-year">2026</span>
+            </div>
+            <div class="edu-item">
+                <span class="edu-name">Самоосвіта в графічному дизайні</span>
+                <span class="edu-desc">Figma, Illustrator, брендинг</span>
+                <span class="edu-year">2025 — донині</span>
+            </div>
+            <div class="edu-item">
+                <span class="edu-name">Безкоштовні курси YouTube</span>
+                <span class="edu-desc">Дизайн, типографіка, композиція</span>
+                <span class="edu-year">2025</span>
+            </div>
+        </div>
+    </div>
+    <div class="footer-note">© 2026 Марія — Графічний дизайнер</div>
+</div>
+</body>
+</html>
